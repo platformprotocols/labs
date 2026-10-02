@@ -1,0 +1,24 @@
+# Terraform: state can contain secrets; providers and binaries are downloaded, never committed
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.tfplan
+crash.log
+# lab working files
+bin/
+.plugin-cache/
+results/*/work/
+**/out/
+**/status
+# Python / models
+__pycache__/
+.venv/
+*.gguf
+# secrets, never
+.env
+*.pem
+*.key
+# OS
+.DS_Store
+.private-terms

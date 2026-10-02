@@ -1,0 +1,9 @@
+#!/bin/bash
+# Start a lesson again from scratch: ./reset 2-destroy-false   (or ./reset all)
+cd "$(dirname "$0")"
+for d in $( [ "${1:-}" = all ] && ls -d [0-9]*/ || echo "$1" ); do
+  d=${d%/}; [ -d "$d" ] || { echo "no lesson '$d'"; continue; }
+  rm -rf "$d/.terraform" "$d/.terraform.lock.hcl" "$d/terraform.tfstate" "$d/terraform.tfstate.backup" "$d/out" "$d/status"
+  [ -f "$d/main.tf.orig" ] && cp "$d/main.tf.orig" "$d/main.tf"
+  echo "reset $d"
+done

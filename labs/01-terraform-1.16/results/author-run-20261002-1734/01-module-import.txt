@@ -1,0 +1,127 @@
+# 1 · import blocks inside a child module
+
+$ terraform init -input=false # old (Terraform v1.14.5)
+Initializing the backend...
+Initializing modules...
+- app in modules/app
+
+Error: Invalid import configuration
+
+  on modules/app/main.tf line 9:
+   9: import {
+
+An import block was detected in "module.app". Import blocks are only allowed
+in the root module.
+[exit 1]
+
+$ terraform plan -input=false # old (Terraform v1.14.5)
+
+Error: Invalid import configuration
+
+  on modules/app/main.tf line 9:
+   9: import {
+
+An import block was detected in "module.app". Import blocks are only allowed
+in the root module.
+[exit 1]
+
+$ terraform init -input=false # new (Terraform v1.16.4)
+Initializing the backend...
+
+Initializing modules...
+- app in modules/app
+
+Initializing provider plugins...
+- Finding hashicorp/random versions matching ">= 3.6.0"...
+- Installing hashicorp/random v3.9.1...
+- Installed hashicorp/random v3.9.1 (signed by HashiCorp)
+
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+
+Terraform has been successfully initialized!
+[exit 0]
+
+$ terraform plan -input=false # new (Terraform v1.16.4)
+module.app.random_integer.port: Preparing import... [id=15390,1,50000]
+module.app.random_integer.port: Refreshing state... [id=15390]
+
+Terraform will perform the following actions:
+
+  # module.app.random_integer.port will be imported
+    resource "random_integer" "port" {
+        id     = "15390"
+        max    = 50000
+        min    = 1
+        result = 15390
+    }
+
+Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + port = 15390
+
+You can apply this plan to save these new output values to the Terraform
+state, without changing any real infrastructure.
+[exit 0]
+
+$ terraform apply -input=false -auto-approve # new (Terraform v1.16.4)
+module.app.random_integer.port: Preparing import... [id=15390,1,50000]
+module.app.random_integer.port: Refreshing state... [id=15390]
+
+Terraform will perform the following actions:
+
+  # module.app.random_integer.port will be imported
+    resource "random_integer" "port" {
+        id     = "15390"
+        max    = 50000
+        min    = 1
+        result = 15390
+    }
+
+Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + port = 15390
+
+You can apply this plan to save these new output values to the Terraform
+state, without changing any real infrastructure.
+module.app.random_integer.port: Importing... [id=15390,1,50000]
+module.app.random_integer.port: Import complete [id=15390,1,50000]
+
+Apply complete! Resources: 1 imported, 0 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+port = 15390
+[exit 0]
+
+$ terraform output port # new (Terraform v1.16.4)
+15390
+[exit 0]
+
+$ terraform state show -json module.app.random_integer.port # new (Terraform v1.16.4)
+{
+  "format_version": "1.0",
+  "resource": {
+    "address": "module.app.random_integer.port",
+    "mode": "managed",
+    "type": "random_integer",
+    "name": "port",
+    "provider_name": "registry.terraform.io/hashicorp/random",
+    "schema_version": 0,
+    "values": {
+      "id": "15390",
+      "keepers": null,
+      "max": 50000,
+      "min": 1,
+      "result": 15390,
+      "seed": null
+    },
+    "sensitive_values": {}
+  },
+  "diagnostics": []
+}
+[exit 0]
