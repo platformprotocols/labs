@@ -5,12 +5,20 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: 8.30.1   # the open-source CLI; the GitHub Action needs a paid license for org repos
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - name: Repo safety check (state files, keys, token shapes)
         run: bash scripts/check.sh
+      - name: Install Gitleaks CLI (checksum-verified)
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          tar="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLO "$base/$tar"
+          curl -fsSL "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt" | grep " $tar\$" | sha256sum -c -
+          tar -xzf "$tar" gitleaks && sudo mv gitleaks /usr/local/bin/
+          gitleaks version
       - name: Gitleaks secret scan (full history)
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gitleaks git --redact --verbose .
