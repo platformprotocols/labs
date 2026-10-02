@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terraform 1.16 First Look</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -62,6 +67,8 @@ figcaption{font-size:14px; color:var(--muted); margin-top:8px}
 svg text{font-family:"Source Sans 3",system-ui,sans-serif}
 footer{margin-top:56px; padding-top:16px; border-top:1px solid var(--line); font-size:13px; color:var(--muted)}
 </style>
+</head>
+<body>
 
 <div class="wrap">
   <p class="eyebrow">Platform Protocols Journal · First look</p>
@@ -406,3 +413,6 @@ open results/$(ls results | grep '^20' | tail -1)</code></pre></div>
 
   <footer>© Platform Protocols Journal · Saravanakumar Raju · First look</footer>
 </div>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs"; mermaid.initialize({ startOnLoad: true, theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default" });</script>
+</body>
+</html>
