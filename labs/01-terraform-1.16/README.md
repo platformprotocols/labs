@@ -45,6 +45,21 @@ before the action ran ([#38668](https://github.com/hashicorp/terraform/issues/38
 next plan destroys the resource. To let go of something you're removing from the code, use a `removed`
 block with `lifecycle { destroy = false }`. Both behaviours were tested; see `learn/` lesson 2.
 
+### Experiment 4: the graph, pasted straight into this README
+
+This is the exact output of `terraform graph -format=mermaid` from the run in
+`results/author-run-20261002-1734/graph.mmd`, pasted inside a ` ```mermaid ` block. GitHub draws it:
+
+```mermaid
+flowchart LR
+  terraform_data.downstream["terraform_data.downstream"]
+  terraform_data.service["terraform_data.service"]
+  terraform_data.downstream --> terraform_data.service
+```
+
+The arrow means "depends on": `downstream` needs `service`. Where it renders: GitHub, GitLab and
+other Mermaid-aware viewers draw it. Plain Markdown viewers show the text instead.
+
 ## What this does and doesn't show
 
 - Measured on an Apple M1 with Terraform 1.16.4 and 1.14.5, local providers only.
