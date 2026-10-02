@@ -48,7 +48,7 @@ block with `lifecycle { destroy = false }`. Both behaviours were tested; see `le
 ### Experiment 4: the graph, pasted straight into this README
 
 This is the exact output of `terraform graph -format=mermaid` from the run in
-`results/author-run-20261002-1734/graph.mmd`, pasted inside a ` ```mermaid ` block. GitHub draws it:
+`results/author-run-20261002-1734/graph.mmd`, pasted inside a code block marked `mermaid`. GitHub draws it:
 
 ```mermaid
 flowchart LR
