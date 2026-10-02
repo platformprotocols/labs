@@ -394,11 +394,12 @@ flowchart LR
   </pre>
 
   <h2>Run it yourself (about 3 minutes)</h2>
-  <p>Everything above came from one script. It needs no cloud account and leaves your installed Terraform untouched.</p>
-  <div class="hcl"><pre><code>cd labs/labs/01-terraform-1.16
+  <p>Everything above came from one script. It needs no cloud account and leaves your installed Terraform untouched. The "before" is whatever Terraform you have installed; these results came from 1.14.5, so on 1.16 or newer the "before" steps won't fail.</p>
+  <div class="hcl"><pre><code>git clone https://github.com/platformprotocols/labs.git
+cd labs/labs/01-terraform-1.16
 ./get-terraform.sh   <span class="c"># once: 1.16.4 into ./bin, checked against HashiCorp's SHA256SUMS</span>
 ./run.sh             <span class="c"># all four experiments, before and after → results/&lt;date-time&gt;/</span>
-open results/$(ls results | grep '^20' | tail -1)</code></pre></div>
+ls results/          <span class="c"># your run is the newest dated folder</span></code></pre></div>
   <p class="note">In <code>03-action-on-failure.txt</code>, search for <strong>SECOND APPLY</strong>: that's the halt-versus-taint comparison above.</p>
 
   <h2>Sources</h2>

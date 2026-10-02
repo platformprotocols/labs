@@ -6,14 +6,17 @@ About 45 minutes in total. Only local sample resources: no cloud account, nothin
 ## Setup (once)
 
 ```bash
-cd labs/labs/01-terraform-1.16/learn
+git clone https://github.com/platformprotocols/labs.git   # skip if you already have it
+cd labs/labs/01-terraform-1.16
+./get-terraform.sh                                        # once: Terraform 1.16.4 into ./bin
+cd learn
 ls
 ```
 
 | Command | What it is |
 |---|---|
-| `../tf14` | **Before**: your installed Terraform 1.14.5 |
-| `../tf16` | **After**: Terraform 1.16.4 (already downloaded into `../bin`) |
+| `../tf14` | **Before**: your installed Terraform (these lessons were run with 1.14.5; on 1.16 or newer the "before" steps won't fail) |
+| `../tf16` | **After**: Terraform 1.16.4, downloaded into `../bin` by `../get-terraform.sh` |
 | `./reset <lesson>` | Start a lesson again from scratch, e.g. `./reset 3-actions` |
 
 You'll run commands from **inside each lesson folder**, so the wrappers are `../tf14` and `../tf16`.
