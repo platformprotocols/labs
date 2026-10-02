@@ -28,8 +28,8 @@ New labs are added weekly: see the [changelog](CHANGELOG.md).
 ## Run a lab
 
 ```bash
-git clone https://github.com/sarar03/platform-protocols-labs.git
-cd platform-protocols-labs/labs/01-terraform-1.16
+git clone https://github.com/platformprotocols/labs.git
+cd labs/labs/01-terraform-1.16
 cat README.md
 ```
 
