@@ -1,7 +1,0 @@
-#!/bin/bash
-# "After": Terraform 1.16.4 from ../bin (run ../get-terraform.sh once if it's missing).
-HERE="$(cd "$(dirname "$0")" && pwd)"
-export TF_PLUGIN_CACHE_DIR="$HERE/../.plugin-cache" CHECKPOINT_DISABLE=1
-mkdir -p "$TF_PLUGIN_CACHE_DIR"
-[ -x "$HERE/../bin/terraform-1.16.4" ] || { echo "Run ../get-terraform.sh first."; exit 1; }
-exec "$HERE/../bin/terraform-1.16.4" "$@"

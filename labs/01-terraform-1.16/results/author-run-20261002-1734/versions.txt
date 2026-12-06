@@ -1,4 +1,0 @@
-machine: Apple M1
-before: Terraform v1.14.5
-after:  Terraform v1.16.4
-date:   Fri Oct  2 17:34:31 HKT 2026

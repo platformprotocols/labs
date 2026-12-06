@@ -1,6 +1,0 @@
-#!/bin/bash
-# "Before": the Terraform installed on your Mac (1.14.5).
-HERE="$(cd "$(dirname "$0")" && pwd)"
-export TF_PLUGIN_CACHE_DIR="$HERE/../.plugin-cache" CHECKPOINT_DISABLE=1
-mkdir -p "$TF_PLUGIN_CACHE_DIR"
-exec "$(command -v terraform)" "$@"
